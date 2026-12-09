@@ -223,7 +223,7 @@ textarea{min-height:96px;resize:vertical}
 <label for="ms">Anything I should know? (optional)<textarea id="ms" placeholder="What kind of business, and what's not working online right now"></textarea></label>
 <p class="err" id="err" role="alert"></p>
 <button class="btn" type="submit">Send my request</button>
-<input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
 </form>
 </div>
 </div></section>
@@ -266,17 +266,13 @@ document.getElementById("f").addEventListener("submit",e=>{
  if(!nm){err.textContent="Please add your name.";return}
  if(!bz){err.textContent="Please add your business name.";return}
  if(ph.replace(/\D/g,"").length<10){err.textContent="Please add a phone number I can reach you at.";return}
- if(document.getElementById("hp").value)return;
- const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Sending...";err.textContent="";
- const body={name:nm,business:bz,phone:ph,interested_in:document.getElementById("sv").value,message:document.getElementById("ms").value.trim(),_subject:"New Booked & Busy request: "+bz,_template:"table"};
- fetch("https://formsubmit.co/ajax/alina@bookedandbusyokc.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
- .then(r=>r.json()).then(d=>{
-  if(String(d.success)!=="true")throw new Error("fail");
-  const box=document.getElementById("fbox");
-  box.innerHTML=`<div class="done"><h3>Thanks, <span id="dn"></span>!</h3><p>I'll look at <b id="db"></b> online and reach out within one business day.</p></div>`;
-  document.getElementById("dn").textContent=nm.split(" ")[0];
-  document.getElementById("db").textContent=bz;
- }).catch(()=>{btn.disabled=false;btn.textContent="Send my request";err.textContent="Something went wrong. Please email alina@bookedandbusyokc.com instead."});
+ const sv=document.getElementById("sv").value,ms=document.getElementById("ms").value.trim();
+ const subject="New Booked & Busy request: "+bz;
+ const bodyTxt="Name: "+nm+"\nBusiness: "+bz+"\nPhone: "+ph+"\nInterested in: "+sv+(ms?"\n\n"+ms:"");
+ location.href="mailto:alina@bookedandbusyokc.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(bodyTxt);
+ const box=document.getElementById("fbox");
+ box.innerHTML=`<div class="done"><h3>Almost done, <span id="dn"></span>!</h3><p>Your email app should open with your request filled in. Just press <b>Send</b>.</p><p style="font-size:14px">No email app? Write to <b>alina@bookedandbusyokc.com</b> and I'll reply within one business day.</p></div>`;
+ document.getElementById("dn").textContent=nm.split(" ")[0];
 });
 }
 </script>
