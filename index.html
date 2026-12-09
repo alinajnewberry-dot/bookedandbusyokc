@@ -64,7 +64,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cal{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:6px;font-size:13px}
 .cal .d{font-weight:600;text-align:center;padding-bottom:4px}
 .cal .t{color:#47665a;font-variant-numeric:tabular-nums;align-self:center}
-.slot{height:38px;border-radius:9px;background:#e3f4ea;transition:background .4s,transform .4s;display:flex;align-items:center;padding:0 8px;font-weight:600;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.slot{height:38px;border-radius:9px;background:#e3f4ea;display:flex;align-items:center;padding:0 8px;font-weight:600;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .slot.on{background:var(--blue);color:#fff}
 .slot.on.y{background:var(--lemon);color:#0d2b21}
 .listing{border:1px solid #cfe8db;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
@@ -255,7 +255,7 @@ const order=slots.map((_,i)=>i).sort(()=>rnd()-.5).slice(0,24);
 const n=document.getElementById("n");
 const fill=(k,i)=>{const el=slots[k];el.classList.add("on");if(i%4===0)el.classList.add("y");el.textContent=names[i%names.length];n.textContent=i+1};
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(reduce){order.forEach(fill)}else{order.forEach((k,i)=>setTimeout(()=>fill(k,i),400+i*140))}
+order.forEach(fill);
 
 document.getElementById("yr").textContent=new Date().getFullYear();
 
